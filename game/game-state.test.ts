@@ -89,6 +89,12 @@ describe('game-state', () => {
     expect(s.paths[1]).toEqual([]);     // color 1 path cleared
   });
 
+  it('does not begin a path on a non-endpoint cell', () => {
+    const s = beginPath(createGame(level3), { r: 1, c: 1 });
+    expect(s.active).toBe(-1);
+    expect(s.paths.every((p) => p.length === 0)).toBe(true);
+  });
+
   it('cannot draw through another color\'s endpoint', () => {
     let s = createGame(level3);
     s = beginPath(s, { r: 2, c: 2 });   // color 0 endpoint, adjacent to color 1 endpoint (2,1)

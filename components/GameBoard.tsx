@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { LevelData } from '../engine/board';
 import { useGame } from '../game/use-game';
 import { drawBoard } from '../game/renderer';
@@ -10,7 +10,7 @@ export function GameBoard({ level, onSolved }: { level: LevelData; onSolved: (s:
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cell = Math.min(56, Math.floor((Math.min(360, typeof window !== 'undefined' ? window.innerWidth - 32 : 320)) / level.size));
   const pad = 12;
-  const layout: BoardLayout = { size: level.size, cell, pad };
+  const layout: BoardLayout = useMemo(() => ({ size: level.size, cell, pad }), [level.size, cell, pad]);
   const px = level.size * cell + pad * 2;
 
   const g = useGame(level, layout);
@@ -39,6 +39,7 @@ export function GameBoard({ level, onSolved }: { level: LevelData; onSolved: (s:
           onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pt(e); g.onPointerDown(p.x, p.y); }}
           onPointerMove={(e) => { const p = pt(e); g.onPointerMove(p.x, p.y); }}
           onPointerUp={g.onPointerUp}
+          onPointerCancel={g.onPointerUp}
         />
       </div>
       <ActionBar onUndo={g.undo} onRestart={g.restart} onHint={g.hint} />
