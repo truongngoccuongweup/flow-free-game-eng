@@ -6,7 +6,7 @@ import { drawBoard } from '../game/renderer';
 import type { BoardLayout } from '../game/coords';
 import { ActionBar } from './ActionBar';
 
-export function GameBoard({ level, onSolved }: { level: LevelData; onSolved: (s: number) => void }) {
+export function GameBoard({ level, onSolved }: { level: LevelData; onSolved: (stars: number, hintUsed: boolean) => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cell = Math.min(56, Math.floor((Math.min(360, typeof window !== 'undefined' ? window.innerWidth - 32 : 320)) / level.size));
   const pad = 12;
@@ -23,7 +23,7 @@ export function GameBoard({ level, onSolved }: { level: LevelData; onSolved: (s:
     drawBoard(ctx, g.state, layout, { labels, dark });
   }, [g.state, layout]);
 
-  useEffect(() => { if (g.solved) onSolved(g.stars); }, [g.solved, g.stars, onSolved]);
+  useEffect(() => { if (g.solved) onSolved(g.stars, g.state.hintUsed); }, [g.solved, g.stars, g.state.hintUsed, onSolved]);
 
   const pt = (e: React.PointerEvent) => {
     const rect = canvasRef.current!.getBoundingClientRect();

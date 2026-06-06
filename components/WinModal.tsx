@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { buildShareText, shareResult, type ShareResult } from '../state/share';
 
-export function WinModal({ result, onNext }: { result: ShareResult & { newStreak?: number }; onNext: () => void }) {
+export function WinModal({ result, heading, onNext }: { result: ShareResult & { newStreak?: number }; heading?: string; onNext: () => void }) {
   const [shared, setShared] = useState(false);
   const text = buildShareText(result);
   const cardBtn = 'flex-1 py-3 rounded-2xl font-bold active:scale-95 transition';
@@ -10,7 +10,7 @@ export function WinModal({ result, onNext }: { result: ShareResult & { newStreak
     <div className="fixed inset-0 flex items-center justify-center p-5" style={{ background: 'rgba(8,10,15,.55)' }}>
       <div className="w-full max-w-sm rounded-3xl p-6 text-center" style={{ background: 'var(--card)', border: '1px solid var(--border)' }}>
         <div className="text-xs font-extrabold tracking-widest" style={{ color: 'var(--success)' }}>SOLVED!</div>
-        <div className="text-2xl font-extrabold mt-1" style={{ fontFamily: 'var(--font-display)' }}>Daily #{result.dayNumber}</div>
+        <div className="text-2xl font-extrabold mt-1" style={{ fontFamily: 'var(--font-display)' }}>{heading ?? `Daily #${result.dayNumber}`}</div>
         <div className="text-3xl my-3">{'⭐'.repeat(result.stars)}{'☆'.repeat(3 - result.stars)}</div>
         <div className="rounded-2xl p-4 my-3 text-lg" style={{ background: 'var(--bg)', whiteSpace: 'pre-wrap' }}>{text}</div>
         <div className="flex gap-3 mt-4">

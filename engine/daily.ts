@@ -7,3 +7,9 @@ export function dailyIndex(date: Date, poolSize: number): number {
   const day = Math.floor((dayStart - EPOCH_UTC) / MS_PER_DAY);
   return ((day % poolSize) + poolSize) % poolSize;
 }
+
+/** Absolute Wordle-style puzzle number: days since the epoch + 1 (never wraps). */
+export function dayNumber(date: Date): number {
+  const dayStart = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+  return Math.floor((dayStart - EPOCH_UTC) / MS_PER_DAY) + 1;
+}

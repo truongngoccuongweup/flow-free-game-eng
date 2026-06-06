@@ -17,8 +17,9 @@ function mmss(sec: number): string {
 export function buildShareText(r: ShareResult): string {
   const stars = '⭐'.repeat(r.stars);
   const grid = SQUARES.slice(0, r.colors).join('');
+  const time = r.timeSec > 0 ? `  ${mmss(r.timeSec)}` : '';
   const hint = r.hintUsed ? ' 💡' : '';
-  return `Flow Daily #${r.dayNumber} ${stars}\n${grid}  ${mmss(r.timeSec)}${hint}\nhttps://flow-daily.vercel.app`;
+  return `Flow Daily #${r.dayNumber} ${stars}\n${grid}${time}${hint}\nhttps://flow-daily.vercel.app`;
 }
 
 /** Copy via the Web Share API if available, else clipboard. Returns true on success. */

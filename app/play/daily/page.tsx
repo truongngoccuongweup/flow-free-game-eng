@@ -1,9 +1,9 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { LevelData } from '../../../engine/board';
 import { dailyLevel } from '../../../game/level-loader';
-import { dailyIndex } from '../../../engine/daily';
+import { dayNumber } from '../../../engine/daily';
 import { GameBoard } from '../../../components/GameBoard';
 import { WinModal } from '../../../components/WinModal';
 import { loadProgress, saveProgress } from '../../../state/storage';
@@ -12,23 +12,23 @@ import { recordDaily } from '../../../state/progress';
 export default function DailyPage() {
   const router = useRouter();
   const [level, setLevel] = useState<LevelData | null>(null);
-  const [won, setWon] = useState<{ stars: number; streak: number } | null>(null);
-  const today = new Date();
+  const [won, setWon] = useState<{ stars: number; streak: number; hintUsed: boolean } | null>(null);
+  const today = useRef(new Date()).current;
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { dailyLevel(today).then(setLevel); }, []);
+  useEffect(() => { dailyLevel(today).then(setLevel); }, [today]);
   if (!level) return <div className="p-8 text-center" style={{ color: 'var(--muted)' }}>Loading…</div>;
 
   return (
     <main className="h-dvh max-w-md mx-auto">
-      <GameBoard level={level} onSolved={(stars) => {
+      <GameBoard level={level} onSolved={(stars, hintUsed) => {
         const next = recordDaily(loadProgress(), today, stars);
         saveProgress(next);
-        setWon({ stars, streak: next.streak });
+        setWon({ stars, streak: next.streak, hintUsed });
       }} />
       {won && (
         <WinModal
-          result={{ dayNumber: dailyIndex(today, 365) + 1, timeSec: 0, stars: won.stars, colors: level.colors, hintUsed: false, newStreak: won.streak }}
+          result={{ dayNumber: dayNumber(today), timeSec: 0, stars: won.stars, colors: level.colors, hintUsed: won.hintUsed, newStreak: won.streak }}
+          heading={`Daily #${dayNumber(today)}`}
           onNext={() => router.push('/')}
         />
       )}

@@ -1,5 +1,5 @@
 const CACHE = 'flow-daily-v1';
-const SHELL = ['/', '/campaign', '/settings', '/manifest.json'];
+const SHELL = ['/', '/play/daily', '/campaign', '/settings', '/manifest.json'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))));
 self.addEventListener('fetch', (e) => {
