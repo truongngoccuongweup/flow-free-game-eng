@@ -1,9 +1,4 @@
-import { adjacent, key, type Puzzle, type Solution, type Coord } from './board';
-
-function endpointsOf(puzzle: Puzzle, color: number): [Coord, Coord] {
-  const eps = puzzle.endpoints.filter((e) => e.color === color);
-  return [eps[0].at, eps[1].at];
-}
+import { adjacent, inBounds, key, type Puzzle, type Solution, type Coord } from './board';
 
 function sameCell(a: Coord, b: Coord): boolean { return a.r === b.r && a.c === b.c; }
 
@@ -17,7 +12,11 @@ export function validateSolution(puzzle: Puzzle, solution: Solution): boolean {
     const path = solution[color];
     if (path.length < 2) return false;
 
-    const [e0, e1] = endpointsOf(puzzle, color);
+    // Guard malformed puzzles: each color must have exactly 2 endpoints.
+    const eps = puzzle.endpoints.filter((e) => e.color === color);
+    if (eps.length !== 2) return false;
+    const [e0, e1] = [eps[0].at, eps[1].at];
+
     const head = path[0];
     const tail = path[path.length - 1];
     const matches =
@@ -26,6 +25,8 @@ export function validateSolution(puzzle: Puzzle, solution: Solution): boolean {
     if (!matches) return false;
 
     for (let i = 0; i < path.length; i++) {
+      // Reject out-of-bounds cells.
+      if (!inBounds(path[i].r, path[i].c, size)) return false;
       const k = key(path[i]);
       if (used.has(k)) return false; // cell reused → crossing/overlap
       used.add(k);
