@@ -79,13 +79,11 @@ export function extendPath(state: GameState, cell: Coord): GameState {
 
   const size = state.puzzle.size;
   const cellOwner = state.owner[idx(cell, size)];
+  const isEndpoint = state.endpointSet.has(k(cell));
+  if (isEndpoint && cellOwner !== color) return state; // can't route through another color's endpoint
+
   const s = clone(state);
-
-  // If cell belongs to another color, clear that color's path
-  if (cellOwner >= 0 && cellOwner !== color) {
-    clearColor(s, cellOwner);
-  }
-
+  if (cellOwner >= 0 && cellOwner !== color) clearColor(s, cellOwner); // overwrite a foreign PIPE
   s.owner[idx(cell, size)] = color;
   s.paths[color].push(cell);
   return s;
