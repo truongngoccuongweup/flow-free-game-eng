@@ -15,6 +15,7 @@ export interface LevelData {
   colors: number;
   endpoints: Endpoint[];
   difficulty: number; // 1–10
+  solution: Solution; // canonical solved paths (for hints + par)
 }
 
 export function inBounds(r: number, c: number, size: number): boolean {

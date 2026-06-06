@@ -30,6 +30,7 @@ function buildChapter(spec: (typeof CHAPTERS)[number]): LevelData[] {
       colors: puzzle.colors,
       endpoints: puzzle.endpoints,
       difficulty: scoreDifficulty(puzzle, solution),
+      solution,
     });
   }
 
