@@ -6,8 +6,9 @@ import type { LevelData } from '../../../engine/board';
 import { loadChapter } from '../../../game/level-loader';
 import { loadProgress } from '../../../state/storage';
 import { CHAPTERS } from '../../../game/chapters';
+import { isLevelUnlocked } from '../../../state/progression';
 import { BottomNav } from '../../../components/BottomNav';
-import { ChevronLeft, Star } from 'lucide-react';
+import { ChevronLeft, Star, Lock } from 'lucide-react';
 
 export default function ChapterPage() {
   const params = useParams();
@@ -55,6 +56,24 @@ export default function ChapterPage() {
                 {levels.map((l, i) => {
                   const s = stars[l.id] ?? 0;
                   const done = s > 0;
+                  const unlocked = isLevelUnlocked(stars, levels, i, id, CHAPTERS);
+
+                  if (!unlocked) {
+                    return (
+                      <div key={l.id} aria-disabled="true" aria-label={`Level ${i + 1} locked`}
+                        className="aspect-square rounded-2xl flex items-center justify-center"
+                        style={{
+                          background: 'var(--card)',
+                          border: '1px solid var(--border)',
+                          boxShadow: 'var(--shadow-card)',
+                          opacity: 0.6,
+                          color: 'var(--muted)',
+                        }}>
+                        <Lock size={18} aria-hidden="true" />
+                      </div>
+                    );
+                  }
+
                   return (
                     <Link key={l.id} href={`/play/${l.id}`} className="aspect-square rounded-2xl flex flex-col items-center justify-center gap-1"
                       style={{
