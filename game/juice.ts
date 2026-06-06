@@ -9,6 +9,7 @@ function reducedMotion(): boolean {
 }
 
 export function vibrate(kind: Haptic): void {
+  if (typeof localStorage !== 'undefined' && localStorage.getItem('flow-daily:haptics') === 'off') return;
   if (reducedMotion()) return;
   if (typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate(PATTERNS[kind]);
 }

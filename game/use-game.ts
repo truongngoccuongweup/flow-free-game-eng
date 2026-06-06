@@ -5,6 +5,7 @@ import { createGame, beginPath, extendPath, endPath, isSolved, stars, type GameS
 import { applyHint } from './hint';
 import { cellAt, type BoardLayout } from './coords';
 import { vibrate } from './juice';
+import { playSound } from './sound';
 
 export function useGame(level: LevelData, layout: BoardLayout) {
   const initial = useRef<GameState>(createGame(level));
@@ -14,7 +15,7 @@ export function useGame(level: LevelData, layout: BoardLayout) {
 
   const commit = useCallback((next: GameState) => {
     setState(next);
-    if (isSolved(next)) vibrate('win');
+    if (isSolved(next)) { vibrate('win'); playSound('win'); }
   }, []);
 
   const onPointerDown = useCallback((x: number, y: number) => {
@@ -22,7 +23,7 @@ export function useGame(level: LevelData, layout: BoardLayout) {
     history.current.push(state);
     drawing.current = true;
     const next = beginPath(state, cell);
-    if (next.active >= 0) vibrate('tap');
+    if (next.active >= 0) { vibrate('tap'); playSound('tap'); }
     setState(next);
   }, [state, layout]);
 
@@ -31,7 +32,7 @@ export function useGame(level: LevelData, layout: BoardLayout) {
     const cell = cellAt(x, y, layout); if (!cell) return;
     setState((s) => {
       const next = extendPath(s, cell);
-      if (next.paths[next.active]?.length !== s.paths[s.active]?.length) vibrate('connect');
+      if (next.paths[next.active]?.length !== s.paths[s.active]?.length) { vibrate('connect'); playSound('connect'); }
       return next;
     });
   }, [layout]);
@@ -39,7 +40,7 @@ export function useGame(level: LevelData, layout: BoardLayout) {
   const onPointerUp = useCallback(() => {
     if (!drawing.current) return;
     drawing.current = false;
-    setState((s) => { const next = endPath(s); if (isSolved(next)) vibrate('win'); return next; });
+    setState((s) => { const next = endPath(s); if (isSolved(next)) { vibrate('win'); playSound('win'); } return next; });
   }, []);
 
   const undo = useCallback(() => {
