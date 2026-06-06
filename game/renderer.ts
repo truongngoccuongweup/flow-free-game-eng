@@ -8,6 +8,17 @@ export const FLOW_COLORS = [
   '#0072B2', '#D55E00', '#CC79A7', '#111111',
 ] as const;
 
+// Neon variant for dark mode — brighter/saturated; same hue order as FLOW_COLORS.
+export const DARK_FLOW_COLORS = [
+  '#FFB020', '#5BD6FF', '#1DE9A8', '#F5FF4D',
+  '#3A9BFF', '#FF6B2C', '#FF7BD5', '#E8ECF2',
+] as const;
+
+export function flowColor(color: number, dark: boolean): string {
+  const palette = dark ? DARK_FLOW_COLORS : FLOW_COLORS;
+  return palette[color % palette.length];
+}
+
 const LETTERS = 'ABCDEFGH';
 
 export interface RenderOpts { labels: boolean; dark: boolean; }
@@ -34,7 +45,9 @@ export function drawBoard(
   ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = cell * 0.46;
   state.paths.forEach((path, color) => {
     if (path.length < 2) return;
-    ctx.strokeStyle = FLOW_COLORS[color % FLOW_COLORS.length];
+    const col = flowColor(color, opts.dark);
+    ctx.strokeStyle = col;
+    if (opts.dark) { ctx.shadowColor = col; ctx.shadowBlur = cell * 0.35; } else { ctx.shadowBlur = 0; }
     ctx.beginPath();
     path.forEach((c: Coord, i) => {
       const { x, y } = cellCenter(c, layout);
@@ -42,17 +55,21 @@ export function drawBoard(
     });
     ctx.stroke();
   });
+  ctx.shadowBlur = 0;
 
   // endpoints
   const r = cell * 0.34;
   for (const e of state.puzzle.endpoints) {
     const { x, y } = cellCenter(e.at, layout);
-    ctx.fillStyle = FLOW_COLORS[e.color % FLOW_COLORS.length];
+    const col = flowColor(e.color, opts.dark);
+    ctx.fillStyle = col;
     ctx.strokeStyle = opts.dark ? '#12151B' : '#FFFFFF';
     ctx.lineWidth = 2.5;
+    if (opts.dark) { ctx.shadowColor = col; ctx.shadowBlur = cell * 0.3; } else { ctx.shadowBlur = 0; }
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0; // crisp label
     if (opts.labels) {
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = opts.dark ? '#0B0D11' : '#FFFFFF';
       ctx.font = `800 ${Math.round(cell * 0.32)}px Outfit, sans-serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(LETTERS[e.color % LETTERS.length], x, y + 1);

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { drawBoard, FLOW_COLORS } from './renderer';
+import { drawBoard, FLOW_COLORS, DARK_FLOW_COLORS } from './renderer';
 import { createGame } from './game-state';
 import type { LevelData } from '../engine/board';
 
@@ -18,6 +18,7 @@ function stubCtx() {
     set lineWidth(_v: number) {}, set strokeStyle(_v: string) {},
     set fillStyle(_v: string) {}, set lineCap(_v: string) {}, set lineJoin(_v: string) {},
     set font(_v: string) {}, set textAlign(_v: string) {}, set textBaseline(_v: string) {},
+    set shadowColor(_v: string) {}, set shadowBlur(_v: number) {},
   } as unknown as CanvasRenderingContext2D;
 }
 
@@ -33,5 +34,15 @@ describe('renderer', () => {
     expect(ctx.clearRect).toHaveBeenCalled();
     expect(ctx.arc).toHaveBeenCalled();     // endpoints drawn
     expect(ctx.fillText).toHaveBeenCalled(); // labels drawn
+  });
+  it('exposes a distinct neon dark palette of 8 colors', () => {
+    expect(DARK_FLOW_COLORS).toHaveLength(8);
+    expect(DARK_FLOW_COLORS).not.toEqual(FLOW_COLORS);
+  });
+  it('draws in dark mode without throwing', () => {
+    const ctx = stubCtx();
+    const s = createGame(level);
+    drawBoard(ctx, s, { size: 2, cell: 40, pad: 10 }, { labels: true, dark: true });
+    expect(ctx.clearRect).toHaveBeenCalled();
   });
 });
