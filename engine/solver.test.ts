@@ -43,4 +43,11 @@ describe('solver', () => {
     expect(sols.length).toBeGreaterThanOrEqual(1);
     expect(validateSolution(puzzle, sols[0])).toBe(true);
   });
+
+  it('solves a generated 8x8 puzzle and terminates quickly', () => {
+    const { puzzle } = generatePuzzle(8, 6, mulberry32(1))!;
+    const sols = solve(puzzle, 1);
+    expect(sols.length).toBeGreaterThanOrEqual(1);
+    expect(validateSolution(puzzle, sols[0])).toBe(true);
+  });
 });
