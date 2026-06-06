@@ -13,6 +13,7 @@ export function WinModal({ result, heading, onNext }: { result: ShareResult & { 
         <div className="text-2xl font-extrabold mt-1" style={{ fontFamily: 'var(--font-display)' }}>{heading ?? `Daily #${result.dayNumber}`}</div>
         <div className="text-3xl my-3">{'⭐'.repeat(result.stars)}{'☆'.repeat(3 - result.stars)}</div>
         <div className="rounded-2xl p-4 my-3 text-lg" style={{ background: 'var(--bg)', whiteSpace: 'pre-wrap' }}>{text}</div>
+        {result.url && <div className="text-xs truncate select-all" style={{ color: 'var(--brand)' }}>{result.url}</div>}
         <div className="flex gap-3 mt-4">
           <button className={cardBtn} style={{ background: 'var(--bg)' }}
             onClick={async () => setShared(await shareResult(text))}>{shared ? 'Copied ✓' : 'Share'}</button>

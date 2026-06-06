@@ -4,6 +4,7 @@ export interface ShareResult {
   stars: number;
   colors: number;
   hintUsed: boolean;
+  url?: string;
 }
 
 const SQUARES = ['🟧', '🟦', '🟩', '🟨', '🟪', '🟥', '🟫', '⬛']; // matches Okabe-Ito order
@@ -19,7 +20,7 @@ export function buildShareText(r: ShareResult): string {
   const grid = SQUARES.slice(0, r.colors).join('');
   const time = r.timeSec > 0 ? `  ${mmss(r.timeSec)}` : '';
   const hint = r.hintUsed ? ' 💡' : '';
-  return `Flow Daily #${r.dayNumber} ${stars}\n${grid}${time}${hint}\nhttps://flow-daily.vercel.app`;
+  return `Flow Daily #${r.dayNumber} ${stars}\n${grid}${time}${hint}\n${r.url ?? 'https://flow-daily.vercel.app'}`;
 }
 
 /** Copy via the Web Share API if available, else clipboard. Returns true on success. */
