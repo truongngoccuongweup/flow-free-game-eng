@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from '../components/ThemeProvider';
+import { RegisterSW } from '../components/RegisterSW';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="light" data-labels="on">
       <body>
         <ThemeProvider>{children}</ThemeProvider>
+        <RegisterSW />
         <Analytics />
       </body>
     </html>
