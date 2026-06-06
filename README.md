@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Flow Daily
 
-## Getting Started
+A clean, mobile-web line-drawing puzzle inspired by Flow Free: connect the colored dots to fill the board without crossing. Built as an installable PWA with a Wordle-style **Daily Puzzle**, an unlocking **Campaign** of uniqueness-verified levels, streaks, sharing, sound, and a vibrant dark/neon mode.
 
-First, run the development server:
+## Tech stack
+
+- **Next.js** (App Router) + **TypeScript**
+- **Canvas 2D** for the board rendering + pointer input
+- **Tailwind CSS** for the UI shell
+- **Vitest** for the engine/state tests
+- **PWA** (manifest + service worker) — installable, offline shell
+- Deploys static-friendly on **Vercel**
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm test           # run the unit suite (engine, game logic, state)
+pnpm build          # production build
+pnpm build:levels   # regenerate verified level packs into public/levels/
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it works
 
-## Learn More
+- **`engine/`** — pure, framework-free puzzle core: board model, win rules, a seeded generator (random Hamiltonian path then cut into flows), a pruned DFS solver, and a **uniqueness gate** so every shipped level has exactly one solution.
+- **`scripts/build-levels.ts`** — runs the generator offline and writes difficulty-bucketed level JSON to `public/levels/` (the app never generates at runtime).
+- **`game/`** — Canvas renderer, the pure game-state reducer (draw / erase / overwrite / win / stars), hints, haptics, and Web-Audio sound.
+- **`state/`** — localStorage persistence, daily streak logic, share-text builder, theme, and progression/locking.
+- **`app/` + `components/`** — Home (Daily hero), Campaign, per-chapter level select, Stats, Settings, and the play screen.
 
-To learn more about Next.js, take a look at the following resources:
+## Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Daily puzzle with streaks and a shareable result + level link
+- Campaign with sequential level/chapter unlocking
+- 1–3 star scoring (solve / no redraws / no hints)
+- Hints powered by each level's stored solution
+- Colorblind letter labels, light/dark themes (neon flows in dark), sound & haptics toggles
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Private project.
