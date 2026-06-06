@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-labels="on">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Flow Daily — Design Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --flow-a:#E69F00; --flow-b:#56B4E9; --flow-c:#009E73; --flow-d:#F0E442;
+  --flow-e:#0072B2; --flow-f:#D55E00; --flow-g:#CC79A7; --flow-h:#111111;
+  --brand:#6366F1; --brand-press:#4F46E5; --reward:#F59E0B; --success:#22C55E; --danger:#EF4444;
+  --font-display:"Outfit",system-ui,sans-serif; --font-ui:"Inter",system-ui,sans-serif;
+  --r-card:22px; --r-btn:15px; --r-sm:12px;
+  --shadow-card:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.06);
+  --shadow-pop:0 8px 30px rgba(15,23,42,.14);
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+html[data-theme="light"]{
+  --bg:#F7F8FA; --card:#FFFFFF; --card-2:#F1F3F8; --text:#0F172A; --muted:#64748B;
+  --border:#E8ECF2; --grid:#E5E7EB; --board-bg:#FFFFFF; --stroke:#FFFFFF;
+}
+html[data-theme="dark"]{
+  --bg:#0F1115; --card:#181B22; --card-2:#11141A; --text:#F1F3F7; --muted:#9AA3B2;
+  --border:#262B36; --grid:#2A2F3A; --board-bg:#12151B; --stroke:#12151B;
+  --shadow-card:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.4);
+  --shadow-pop:0 10px 34px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;transition:background .3s var(--ease),color .3s var(--ease);}
+
+/* ---- gallery shell ---- */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;
+  padding:14px 22px;background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.topbar h1{font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:-.02em;}
+.topbar .dot{width:9px;height:9px;border-radius:50%;background:var(--brand);display:inline-block;margin-right:8px;}
+.topbar .sub{color:var(--muted);font-size:13px;margin-left:2px}
+.spacer{flex:1}
+.seg{display:flex;background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:3px;gap:2px}
+.seg button{font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--muted);
+  background:transparent;border:none;padding:7px 13px;border-radius:9px;cursor:pointer;transition:.18s var(--ease)}
+.seg button.active{background:var(--card);color:var(--text);box-shadow:var(--shadow-card)}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:600;cursor:pointer;user-select:none}
+.switch{width:38px;height:22px;border-radius:20px;background:var(--border);position:relative;transition:.2s var(--ease)}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s var(--ease)}
+.switch.on{background:var(--brand)} .switch.on::after{transform:translateX(16px)}
+
+.gallery{display:flex;flex-wrap:wrap;gap:34px 30px;justify-content:center;padding:38px 22px 80px;}
+.frame{width:300px;flex:0 0 auto}
+.frame .label{text-align:center;font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--muted);
+  margin-bottom:12px;letter-spacing:.01em}
+.phone{width:300px;height:640px;background:var(--card);border-radius:38px;border:1px solid var(--border);
+  box-shadow:var(--shadow-pop);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:26px;
+  background:var(--card);border-radius:0 0 16px 16px;z-index:30}
+.status{display:flex;justify-content:space-between;align-items:center;padding:11px 22px 4px;font-size:12px;font-weight:600;color:var(--text)}
+.screen{flex:1;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.scroll{flex:1;overflow:hidden;padding:6px 16px 0}
+
+/* ---- shared components ---- */
+.h-display{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow-card)}
+.btn{font-family:var(--font-display);font-weight:700;border:none;border-radius:var(--r-btn);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.16s var(--ease);font-size:15px}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 5px 0 0 var(--brand-press),0 8px 18px rgba(99,102,241,.32)}
+.btn-primary:active{box-shadow:0 2px 0 0 var(--brand-press);transform:translateY(3px) scale(.99)}
+.btn-ghost{background:var(--card-2);color:var(--text);border:1px solid var(--border)}
+.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.icon-lg{width:22px;height:22px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12px;padding:5px 10px;border-radius:20px}
+
+/* bottom nav */
+.bnav{display:flex;justify-content:space-around;align-items:center;padding:9px 8px 12px;
+  background:var(--card);border-top:1px solid var(--border)}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:10px;font-weight:600;text-decoration:none}
+.bnav a.active{color:var(--brand)}
+.bnav .icon{width:21px;height:21px}
+
+/* board svg */
+.board-wrap{display:flex;justify-content:center}
+svg.board{background:var(--board-bg);border-radius:18px;border:1px solid var(--border)}
+
+/* stats strip */
+.stats{display:flex;gap:9px;margin-top:13px}
+.stat{flex:1;text-align:center;padding:13px 6px;border-radius:16px;background:var(--card);border:1px solid var(--border)}
+.stat .v{font-family:var(--font-display);font-weight:800;font-size:21px;line-height:1}
+.stat .k{font-size:10.5px;color:var(--muted);margin-top:5px;font-weight:600}
+
+/* chapter rail */
+.chip{flex:0 0 auto;width:124px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden}
+.chip .badge{font-size:10px;font-weight:700;color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,transparent);
+  padding:3px 8px;border-radius:20px;display:inline-block}
+.chip.locked{opacity:.55}
+.chip .progbar{height:6px;border-radius:6px;background:var(--card-2);margin-top:10px;overflow:hidden}
+.chip .progbar i{display:block;height:100%;background:var(--brand);border-radius:6px}
+
+/* level tiles */
+.lvl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.tile{aspect-ratio:1;border-radius:16px;background:var(--card);border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.tile .n{font-family:var(--font-display);font-weight:800;font-size:17px}
+.tile.done{background:color-mix(in srgb,var(--brand) 8%,var(--card));border-color:color-mix(in srgb,var(--brand) 30%,var(--border))}
+.tile.lock{opacity:.5}
+.stars{display:flex;gap:1px}
+.stars svg{width:9px;height:9px}
+.star-on{fill:var(--reward);stroke:var(--reward)} .star-off{fill:none;stroke:var(--muted);opacity:.5}
+
+/* modal */
+.modal-screen{align-items:center;justify-content:center;background:rgba(8,10,15,.55);padding:18px}
+.modal{width:100%;background:var(--card);border-radius:26px;border:1px solid var(--border);
+  padding:24px 22px;box-shadow:var(--shadow-pop);text-align:center;position:relative}
+.confetti{position:absolute;width:7px;height:11px;border-radius:2px;top:-6px;animation:fall 1.6s linear infinite}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(90px) rotate(220deg);opacity:0}}
+.emoji-grid{font-size:19px;line-height:1.18;letter-spacing:2px;background:var(--card-2);border-radius:14px;padding:14px;display:inline-block;margin:4px 0}
+
+/* settings rows */
+.srow{display:flex;align-items:center;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--border)}
+.srow:last-child{border-bottom:none}
+.srow .t{font-weight:600;font-size:14px} .srow .d{font-size:11.5px;color:var(--muted);margin-top:2px}
+.swatches{display:flex;gap:5px} .swatches i{width:15px;height:15px;border-radius:5px;display:block}
+
+/* action bar (game) */
+.actionbar{display:flex;gap:10px;padding:14px 16px 18px;background:var(--card);border-top:1px solid var(--border)}
+.act{flex:1;flex-direction:column;gap:5px;padding:11px 0;font-size:11px;color:var(--text)}
+.act .icon{width:20px;height:20px}
+.flowpips{display:flex;gap:6px;justify-content:center;padding:10px 0 2px}
+.flowpips i{width:10px;height:10px;border-radius:50%;outline:2px solid var(--stroke)}
+.dim{opacity:.28}
+@media (prefers-reduced-motion:reduce){.confetti{animation:none;display:none}}
+.foot{position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:11.5px;color:var(--muted);
+  padding:9px;background:color-mix(in srgb,var(--bg) 90%,transparent);border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1><span class="dot"></span>Flow Daily</h1>
+  <span class="sub">design mockup · v0.1</span>
+  <div class="spacer"></div>
+  <div class="toggle" onclick="toggleLabels()"><span>A/B labels</span><span id="lblsw" class="switch on"></span></div>
+  <div class="toggle" onclick="toggleTheme()"><span id="thlabel">Dark</span><span id="thsw" class="switch"></span></div>
+</div>
+
+<div class="gallery" id="gallery"></div>
+<div class="foot">Toggle <b>Dark</b> and <b>A/B labels</b> (colorblind cue) above · all flow colors are the colorblind-safe Okabe-Ito set · boards are real renders</div>
+
+<script>
+/* ---------- icons ---------- */
+const I = {
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  chart:'<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  cog:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  undo:'<path d="M9 7H4V2"/><path d="M4 7a8 8 0 1 1-2 5"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
+  bulb:'<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+  flame:'<path d="M12 3c1 3-2 4-2 7a3 3 0 0 0 6 0c0-1-.5-2-1-2.5C16 9 18 12 18 14a6 6 0 1 1-12 0C6 10 10 8 12 3z"/>',
+  play:'<path d="M7 4l13 8-13 8V4z"/>',
+  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  check:'<path d="M20 6L9 17l-5-5"/>'
+};
+const svg=(p,cls='icon')=>`<svg class="${cls}" viewBox="0 0 24 24">${p}</svg>`;
+const star=on=>`<svg viewBox="0 0 24 24" class="${on?'star-on':'star-off'}" stroke-width="2"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"/></svg>`;
+
+/* ---------- board renderer (real) ---------- */
+function board(size, opts){
+  opts=opts||{}; const cell=opts.cell||38, pad=opts.pad||14;
+  const W=size*cell+pad*2;
+  const cx=(c)=>pad+c*cell+cell/2, cy=(r)=>pad+r*cell+cell/2;
+  let g='';
+  // grid lines
+  for(let i=0;i<=size;i++){
+    g+=`<line x1="${pad+i*cell}" y1="${pad}" x2="${pad+i*cell}" y2="${pad+size*cell}" stroke="var(--grid)" stroke-width="1"/>`;
+    g+=`<line x1="${pad}" y1="${pad+i*cell}" x2="${pad+size*cell}" y2="${pad+i*cell}" stroke="var(--grid)" stroke-width="1"/>`;
+  }
+  // pipes
+  (opts.pipes||[]).forEach(p=>{
+    const pts=p.cells.map(([r,c])=>`${cx(c)},${cy(r)}`).join(' ');
+    g+=`<polyline points="${pts}" fill="none" stroke="${p.color}" stroke-width="${cell*0.46}" stroke-linecap="round" stroke-linejoin="round" opacity="${p.partial?0.92:1}"/>`;
+  });
+  // bridge tile
+  (opts.bridges||[]).forEach(([r,c])=>{
+    g+=`<g opacity="0.9"><rect x="${pad+c*cell+5}" y="${pad+r*cell+5}" width="${cell-10}" height="${cell-10}" rx="6" fill="none" stroke="var(--muted)" stroke-width="2"/>
+    <path d="M${cx(c)-7},${cy(r)} h14 M${cx(c)},${cy(r)-7} v14" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round"/></g>`;
+  });
+  // endpoints
+  const labels=document.documentElement.dataset.labels==='on';
+  (opts.dots||[]).forEach(d=>{
+    const x=cx(d.c), y=cy(d.r), R=cell*0.34;
+    g+=`<circle cx="${x}" cy="${y}" r="${R}" fill="${d.color}" stroke="var(--stroke)" stroke-width="2.5"/>`;
+    if(labels) g+=`<text x="${x}" y="${y+0.5}" font-family="Outfit" font-weight="800" font-size="${cell*0.34}" fill="#fff" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:.5px">${d.label}</text>`;
+  });
+  return `<svg class="board" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">${g}</svg>`;
+}
+const F={a:'var(--flow-a)',b:'var(--flow-b)',c:'var(--flow-c)',d:'var(--flow-d)',e:'var(--flow-e)',f:'var(--flow-f)',g:'var(--flow-g)'};
+
+/* sample puzzles */
+const homePuzzle={cell:30,pad:12,
+  dots:[{r:0,c:0,color:F.a,label:'A'},{r:3,c:3,color:F.a,label:'A'},
+        {r:0,c:4,color:F.b,label:'B'},{r:4,c:1,color:F.b,label:'B'},
+        {r:2,c:2,color:F.c,label:'C'},{r:4,c:4,color:F.c,label:'C'}],
+  pipes:[{color:F.a,cells:[[0,0],[1,0],[2,0],[2,1],[3,1],[3,2],[3,3]]},
+         {color:F.b,cells:[[0,4],[1,4],[1,3],[2,3],[2,4]],partial:true},
+         {color:F.c,cells:[[2,2],[3,2]],partial:true}]};
+
+const gamePuzzle={cell:38,pad:14,bridges:[[3,3]],
+  dots:[{r:0,c:0,color:F.a,label:'A'},{r:6,c:2,color:F.a,label:'A'},
+        {r:0,c:6,color:F.b,label:'B'},{r:5,c:6,color:F.b,label:'B'},
+        {r:1,c:2,color:F.c,label:'C'},{r:6,c:6,color:F.c,label:'C'},
+        {r:2,c:0,color:F.d,label:'D'},{r:4,c:4,color:F.d,label:'D'},
+        {r:0,c:3,color:F.e,label:'E'},{r:3,c:6,color:F.e,label:'E'}],
+  pipes:[{color:F.a,cells:[[0,0],[1,0],[1,1],[2,1],[3,1],[4,1],[5,1],[5,2],[6,2]]},
+         {color:F.c,cells:[[1,2],[2,2],[3,2],[4,2],[5,2]].slice(0,4),partial:true},
+         {color:F.e,cells:[[0,3],[0,4],[0,5],[1,5],[2,5],[2,6],[3,6]]},
+         {color:F.b,cells:[[0,6],[1,6],[2,6]].slice(0,2),partial:true},
+         {color:F.d,cells:[[2,0],[3,0],[3,1]].slice(0,2),partial:true}]};
+
+const winPuzzle={cell:26,pad:10,
+  dots:[{r:0,c:0,color:F.a,label:'A'},{r:2,c:2,color:F.a,label:'A'},
+        {r:0,c:3,color:F.b,label:'B'},{r:3,c:0,color:F.b,label:'B'},
+        {r:0,c:1,color:F.c,label:'C'},{r:3,c:3,color:F.c,label:'C'}],
+  pipes:[{color:F.a,cells:[[0,0],[1,0],[1,1],[2,1],[2,2]]},
+         {color:F.b,cells:[[0,3],[1,3],[1,2],[2,3].slice?[2,3]:[2,3],[3,3].length?[3,2]:[3,2]]?.length?[[0,3],[1,3],[2,3],[3,3],[3,2],[3,1],[3,0]]:[]||[[0,3],[3,0]]},
+         {color:F.c,cells:[[0,1],[0,2]]}]};
+/* keep win board simple/clean */
+winPuzzle.pipes=[
+  {color:F.a,cells:[[0,0],[1,0],[1,1],[2,1],[2,2]]},
+  {color:F.c,cells:[[0,1],[0,2]]},
+  {color:F.b,cells:[[0,3],[1,3],[1,2],[2,3],[3,3]]}];
+winPuzzle.dots=[{r:0,c:0,color:F.a,label:'A'},{r:2,c:2,color:F.a,label:'A'},
+  {r:0,c:1,color:F.c,label:'C'},{r:0,c:2,color:F.c,label:'C'},
+  {r:0,c:3,color:F.b,label:'B'},{r:3,c:3,color:F.b,label:'B'}];
+
+/* ---------- screens ---------- */
+function statusbar(){return `<div class="status"><span>9:41</span><span>Flow&nbsp;Daily</span><span>100%</span></div>`}
+function phone(label,inner){return `<div class="frame"><div class="label">${label}</div><div class="phone"><div class="notch"></div>${statusbar()}<div class="screen">${inner}</div></div></div>`}
+
+function homeScreen(){
+  return `<div class="scroll">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 2px 14px">
+      <div class="h-display" style="font-size:22px">Today</div>
+      <div class="pill" style="background:color-mix(in srgb,var(--reward) 16%,transparent);color:var(--reward)">${svg(I.flame,'icon')}7 day streak</div>
+    </div>
+    <div class="card" style="padding:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 14%,var(--card)),var(--card))">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span class="pill" style="background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand)">DAILY · #128</span>
+        <span class="muted" style="font-size:11px;font-weight:600">June 6</span>
+      </div>
+      <div class="h-display" style="font-size:19px;margin:6px 0 12px">Solve today's board</div>
+      <div class="board-wrap" style="margin-bottom:14px">${board(5,homePuzzle)}</div>
+      <button class="btn btn-primary" style="width:100%;padding:14px">${svg(I.play,'icon')}Play Daily</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">7</div><div class="k">🔥 Streak</div></div>
+      <div class="stat"><div class="v">128</div><div class="k">Solved</div></div>
+      <div class="stat"><div class="v">94%</div><div class="k">Win rate</div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 2px 11px">
+      <div class="h-display" style="font-size:16px">Campaign</div>
+      <span class="muted" style="font-size:12px;font-weight:600">See all</span>
+    </div>
+    <div style="display:flex;gap:11px;overflow:hidden">
+      <div class="chip"><span class="badge">CH 3</span><div class="h-display" style="font-size:14px;margin-top:8px">Bridges</div><div class="muted" style="font-size:11px">18 / 25</div><div class="progbar"><i style="width:72%"></i></div></div>
+      <div class="chip"><span class="badge">CH 4</span><div class="h-display" style="font-size:14px;margin-top:8px">Walls</div><div class="muted" style="font-size:11px">5 / 25</div><div class="progbar"><i style="width:20%"></i></div></div>
+      <div class="chip locked"><span class="badge">CH 5</span><div class="h-display" style="font-size:14px;margin-top:8px">Portals</div><div class="muted" style="font-size:11px">Locked</div><div class="progbar"><i style="width:0"></i></div></div>
+    </div>
+  </div>
+  <div class="bnav">
+    <a class="active">${svg(I.home)}Home</a><a>${svg(I.grid)}Campaign</a><a>${svg(I.chart)}Stats</a><a>${svg(I.cog)}Settings</a>
+  </div>`;
+}
+
+function gameScreen(){
+  return `<div style="display:flex;align-items:center;gap:10px;padding:8px 14px 4px">
+      <button class="btn btn-ghost" style="width:40px;height:40px;padding:0;border-radius:12px">${svg(I.back,'icon')}</button>
+      <div style="flex:1"><div class="h-display" style="font-size:15px">Chapter 3 · Level 18</div><div class="muted" style="font-size:11px">Bridges · 7×7</div></div>
+      <div class="pill" style="background:var(--card-2);color:var(--text)">Moves 14</div>
+    </div>
+    <div class="flowpips">
+      <i style="background:var(--flow-a)"></i><i style="background:var(--flow-c)" class="dim"></i>
+      <i style="background:var(--flow-e)"></i><i style="background:var(--flow-b)" class="dim"></i><i style="background:var(--flow-d)" class="dim"></i>
+    </div>
+    <div class="board-wrap" style="flex:1;align-items:center;padding-top:6px">${board(7,gamePuzzle)}</div>
+    <div class="actionbar">
+      <button class="btn btn-ghost act">${svg(I.undo,'icon')}Undo</button>
+      <button class="btn btn-ghost act">${svg(I.refresh,'icon')}Restart</button>
+      <button class="btn act" style="background:color-mix(in srgb,var(--reward) 16%,transparent);color:var(--reward)">${svg(I.bulb,'icon')}Hint</button>
+    </div>`;
+}
+
+function levelScreen(){
+  let tiles='';
+  const data=[[1,3],[2,3],[3,3],[4,3],[5,2],[6,2],[7,1],[8,3],[9,1],[10,3],[11,2],[12,0]];
+  data.forEach(([n,s],i)=>{
+    const lock=i>9, done=!lock && i<7;
+    let st=''; for(let k=0;k<3;k++) st+=star(k<s);
+    tiles+=`<div class="tile ${done?'done':''} ${lock?'lock':''}">${lock?svg(I.lock,'icon'):`<div class="n">${n}</div><div class="stars">${st}</div>`}</div>`;
+  });
+  return `<div style="display:flex;align-items:center;gap:10px;padding:8px 16px 4px">
+      <button class="btn btn-ghost" style="width:40px;height:40px;padding:0;border-radius:12px">${svg(I.back,'icon')}</button>
+      <div style="flex:1"><div class="h-display" style="font-size:16px">Chapter 3 · Bridges</div><div class="muted" style="font-size:11px">18 / 25 · ⭐ 46</div></div>
+    </div>
+    <div class="scroll" style="padding-top:12px">
+      <div class="card" style="padding:13px 15px;margin-bottom:14px;display:flex;align-items:center;gap:11px">
+        ${svg(I.bulb,'icon-lg')}<div><div style="font-weight:700;font-size:13px">New toy: Bridges</div><div class="muted" style="font-size:11px">Two flows may cross at ╋ tiles.</div></div>
+      </div>
+      <div class="lvl-grid">${tiles}</div>
+    </div>`;
+}
+
+function winScreen(){
+  let conf=''; const cs=['var(--flow-a)','var(--flow-b)','var(--flow-c)','var(--brand)','var(--reward)','var(--flow-g)'];
+  for(let i=0;i<14;i++) conf+=`<span class="confetti" style="left:${6+i*6.5}%;background:${cs[i%6]};animation-delay:${(i%5)*0.15}s"></span>`;
+  return `<div class="screen modal-screen">
+    <div class="modal">${conf}
+      <div class="h-display" style="font-size:13px;color:var(--success);letter-spacing:.06em">SOLVED!</div>
+      <div class="h-display" style="font-size:24px;margin:3px 0 14px">Daily #128</div>
+      <div class="board-wrap" style="margin-bottom:14px">${board(4,winPuzzle)}</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <div class="stat"><div class="v">1:42</div><div class="k">Time</div></div>
+        <div class="stat"><div class="v">⭐⭐⭐</div><div class="k">Stars</div></div>
+        <div class="stat"><div class="v">+1</div><div class="k">Streak → 8</div></div>
+      </div>
+      <div class="emoji-grid">🟩🟩🟩<br>🟩🟨🟩<br>🟩🟩🟩</div>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn btn-ghost" style="flex:1;padding:13px">${svg(I.share,'icon')}Share</button>
+        <button class="btn btn-primary" style="flex:1.3;padding:13px">Next ${svg(I.play,'icon')}</button>
+      </div>
+    </div></div>`;
+}
+
+function settingsScreen(){
+  const sw=on=>`<span class="switch ${on?'on':''}"></span>`;
+  const okabe=['#E69F00','#56B4E9','#009E73','#F0E442','#0072B2','#D55E00','#CC79A7'];
+  return `<div style="padding:10px 16px 4px"><div class="h-display" style="font-size:22px">Settings</div></div>
+    <div class="scroll">
+      <div class="card" style="padding:4px 16px;margin-bottom:14px">
+        <div class="srow"><div><div class="t">Theme</div><div class="d">Light / Dark / System</div></div>
+          <div class="seg"><button class="active">Auto</button><button>Light</button><button>Dark</button></div></div>
+        <div class="srow"><div><div class="t">Colorblind labels</div><div class="d">A–H letters on every endpoint</div></div>${sw(true)}</div>
+        <div class="srow"><div><div class="t">Flow palette</div><div class="d">Okabe-Ito · colorblind-safe</div></div>
+          <div class="swatches">${okabe.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>
+      </div>
+      <div class="card" style="padding:4px 16px;margin-bottom:14px">
+        <div class="srow"><div><div class="t">Haptics</div><div class="d">Vibrate on connect / win</div></div>${sw(true)}</div>
+        <div class="srow"><div><div class="t">Sound effects</div><div class="d">Taps, completion "ding"</div></div>${sw(true)}</div>
+        <div class="srow"><div><div class="t">Reduce motion</div><div class="d">Follows system setting</div></div>${sw(false)}</div>
+      </div>
+      <div class="card" style="padding:4px 16px">
+        <div class="srow"><div><div class="t">Reset progress</div><div class="d">Clears local save</div></div><span style="color:var(--danger);font-weight:700;font-size:13px">Reset</span></div>
+      </div>
+    </div>`;
+}
+
+/* render gallery */
+document.getElementById('gallery').innerHTML=[
+  phone('1 · Home (Daily hero)',homeScreen()),
+  phone('2 · Game board',gameScreen()),
+  phone('3 · Level select',levelScreen()),
+  phone('4 · Win + Share',winScreen()),
+  phone('5 · Settings',settingsScreen())
+].join('');
+
+/* toggles */
+function toggleTheme(){const r=document.documentElement;const d=r.dataset.theme==='dark';
+  r.dataset.theme=d?'light':'dark';document.getElementById('thsw').classList.toggle('on',!d);
+  document.getElementById('thlabel').textContent=d?'Dark':'Light';}
+function toggleLabels(){const r=document.documentElement;const on=r.dataset.labels==='on';
+  r.dataset.labels=on?'off':'on';document.getElementById('lblsw').classList.toggle('on',!on);
+  document.getElementById('gallery').innerHTML=[
+    phone('1 · Home (Daily hero)',homeScreen()),phone('2 · Game board',gameScreen()),
+    phone('3 · Level select',levelScreen()),phone('4 · Win + Share',winScreen()),
+    phone('5 · Settings',settingsScreen())].join('');}
+</script>
+</body>
+</html>

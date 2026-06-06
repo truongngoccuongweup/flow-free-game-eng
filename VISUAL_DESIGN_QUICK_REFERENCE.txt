@@ -1,0 +1,201 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║           VISUAL DESIGN QUICK REFERENCE - Connect-the-Dots Daily Game           ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+┌─ OKABE-ITO COLOR PALETTE (Colorblind-Safe, 7-Color Primary) ─────────────────┐
+│                                                                                │
+│  Flow A  Flow B  Flow C  Flow D  Flow E  Flow F  Flow G   Grid/Text          │
+│  Orange  Sky Bl  Blu Gr  Yellow   Blue   Vermi   Red Pu   Black              │
+│  #E69F00 #56B4E9 #009E73 #F0E442 #0072B2 #D55E00 #CC79A7 #000000             │
+│                                                                                │
+│  ⬛ Orange      ⬛ Sky Blue     ⬛ Bluish Green ⬛ Yellow                       │
+│  ⬛ Blue        ⬛ Vermillion   ⬛ Reddish Pur  ⬛ Black                        │
+│                                                                                │
+│  Key: All colors verified accessible for deuteranopia & protanopia            │
+│  Source: Okabe-Ito Scientific Palette (Nature Methods, Color Universal Design)│
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ TYPOGRAPHY ──────────────────────────────────────────────────────────────────┐
+│                                                                                │
+│  Font Family: Inter, Outfit, -apple-system, BlinkMacSystemFont, Roboto       │
+│  Source: Google Fonts (https://fonts.google.com)                              │
+│                                                                                │
+│  Display:     32px / 700wt / 1.2 line-height   [DAILY PUZZLE HERO]           │
+│  Heading:     24px / 600wt / 1.3 line-height   [Section titles]              │
+│  Subheading:  18px / 600wt / 1.4 line-height   [Streak, stats]               │
+│  Body:        16px / 400wt / 1.5 line-height   [Instructions, text]          │
+│  Small:       14px / 400wt / 1.5 line-height   [Labels, captions]            │
+│  Tiny:        12px / 400wt / 1.4 line-height   [Hints, footer]               │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ BOARD DIMENSIONS (Mobile-First) ─────────────────────────────────────────────┐
+│                                                                                │
+│  Grid Cell Size:    48px (mobile) | 64px (tablet)                            │
+│  Dot Diameter:      32px (40-44px minimum touch target)                      │
+│  Dot Border:        2-3px white/background stroke                            │
+│  Pipe Width:        8-12px stroked path                                      │
+│  Grid Line:         1px, #e5e5e5 (light) / #333333 (dark), 30-50% opacity   │
+│  Gutter/Spacing:    8px (8-point system)                                     │
+│  Board Background:  #FFFFFF (light) / #1a1a1a (dark)                         │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ LIGHT MODE PALETTE ──────────────────────────────────────────────────────────┐
+│                                                                                │
+│  Background:        #FFFFFF         (white)                                  │
+│  Grid Lines:        #e5e5e5         (light gray, 30-50% opacity)            │
+│  Text (Primary):    #1a1a1a         (dark gray, heading/body)                │
+│  Text (Secondary):  #666666         (medium gray, captions)                  │
+│  Button (Inactive): #d0d0d0         (light gray)                             │
+│  UI Accent:         #0072B2         (Okabe-Ito Blue, interactive)            │
+│  Surface/Cards:     #f9f9f9         (off-white)                              │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ DARK MODE PALETTE ───────────────────────────────────────────────────────────┐
+│                                                                                │
+│  Background:        #1a1a1a         (very dark)                              │
+│  Grid Lines:        #333333         (dark gray, 30-50% opacity)              │
+│  Text (Primary):    #f5f5f5         (off-white, heading/body)                │
+│  Text (Secondary):  #b0b0b0         (light gray, captions)                   │
+│  Button (Inactive): #444444         (dark gray)                              │
+│  UI Accent:         #56B4E9         (Okabe-Ito Sky Blue, brighter)           │
+│  Surface/Cards:     #2a2a2a         (dark gray)                              │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ANIMATION TIMINGS ───────────────────────────────────────────────────────────┐
+│                                                                                │
+│  Dot Tap/Pulse:           200ms   ease-out                                   │
+│  Pipe Draw:               250ms   ease-out   (smooth line animation)         │
+│  Invalid Pipe (shake):    100ms   ease-in-out                                │
+│  Pipe Complete (glow):    150ms   ease-out                                   │
+│  Win Confetti (burst):    200ms   ease-out   (scale-up, fade)               │
+│  Button Hover:            100ms   ease-out   (slight scale)                  │
+│  Screen Transition:       300ms   ease-in-out (fade cross-dissolve)         │
+│                                                                                │
+│  Haptic Feedback (Mobile):                                                   │
+│  • Dot selection:         Light impact                                       │
+│  • Invalid flow:          Medium impact (warning)                            │
+│  • Puzzle complete:       Success pattern (3 pulses)                         │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ HOME SCREEN LAYOUT STRUCTURE ────────────────────────────────────────────────┐
+│                                                                                │
+│  ┌─────────────────────────────────────┐                                     │
+│  │  HEADER: Logo + Menu                │  8px padding                        │
+│  ├─────────────────────────────────────┤                                     │
+│  │                                     │                                     │
+│  │   DAILY CHALLENGE HERO              │  80-100vh height                    │
+│  │   "Connect X Dots Today"            │  Vibrant background image          │
+│  │   [Puzzle Preview Illustration]     │  or gradient                        │
+│  │                                     │                                     │
+│  │   ┌───────────────────────────┐     │                                     │
+│  │   │   [PLAY NOW →] 48px       │     │  High-contrast CTA button          │
+│  │   └───────────────────────────┘     │                                     │
+│  │                                     │                                     │
+│  ├─────────────────────────────────────┤                                     │
+│  │  STATS ROW (3-column, compact)      │                                     │
+│  │  🔥 Streak: 7   ✅ Win%: 85%  📊 42 │  Icon + number, no clutter         │
+│  ├─────────────────────────────────────┤                                     │
+│  │  RECENT RESULTS (Last 3 Days)       │                                     │
+│  │  [Emoji Grid 1]  [Share Button]    │  Copyable emoji result grid        │
+│  │  [Emoji Grid 2]  [Share Button]    │                                     │
+│  │  [Emoji Grid 3]  [Share Button]    │                                     │
+│  ├─────────────────────────────────────┤                                     │
+│  │  CAMPAIGN SECTION                   │                                     │
+│  │  [Level 1] [Level 2] [Level 3]      │  Grid of 2-3 level tiles          │
+│  ├─────────────────────────────────────┤                                     │
+│  │  [BOTTOM NAV: Home / Stats / More]  │  Tab bar, persistent               │
+│  └─────────────────────────────────────┘                                     │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ EMOJI GRID SHARE RESULT FORMAT ──────────────────────────────────────────────┐
+│                                                                                │
+│  Daily Puzzle #47 - Connect the Dots                                         │
+│  ⏱️ 2:34    ✅ 7 flows                                                         │
+│                                                                                │
+│  🟩🟩🟩                                                                         │
+│  🟩🟩🟨                                                                         │
+│  🟩                                                                            │
+│                                                                                │
+│  Format:  1 column × N rows (N = number of flows in puzzle)                  │
+│  🟩 = Solved/Correct on first attempt                                        │
+│  🟨 = Attempted/Wrong position                                               │
+│  🟦 = Hint used (optional)                                                    │
+│  Copy to clipboard: JavaScript Clipboard API                                 │
+│  Share platforms: Native iOS/Android share or manual paste                   │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ACCESSIBILITY REQUIREMENTS (Non-Negotiable) ─────────────────────────────────┐
+│                                                                                │
+│  ✓ COLORBLIND-SAFE: Okabe-Ito palette verified for deuteranopia/protanopia  │
+│  ✓ SECONDARY CUES: Single-letter label (A-G) on every flow endpoint          │
+│  ✓ CONTRAST: All text ≥7:1 WCAG AAA (exceeds minimum)                        │
+│  ✓ TOUCH TARGET: All dots ≥44px diameter (industry standard)                 │
+│  ✓ NO COLOR ALONE: Always pair color with label/shape/icon                   │
+│  ✓ MOTION SAFE: Respect prefers-reduced-motion for animations               │
+│  ✓ SEMANTIC HTML: Proper ARIA labels for screen readers                      │
+│  ✓ KEYBOARD NAV: All interactive elements keyboard accessible                │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ CSS VARIABLES (Design Tokens) ───────────────────────────────────────────────┐
+│                                                                                │
+│  /* Colors */                                                                 │
+│  --color-flow-a: #E69F00;                                                    │
+│  --color-flow-b: #56B4E9;                                                    │
+│  --color-flow-c: #009E73;                                                    │
+│  --color-flow-d: #F0E442;                                                    │
+│  --color-flow-e: #0072B2;                                                    │
+│  --color-flow-f: #D55E00;                                                    │
+│  --color-flow-g: #CC79A7;                                                    │
+│  --color-text-primary: #1a1a1a;                                              │
+│  --color-grid-line: #e5e5e5;                                                 │
+│  --color-bg: #FFFFFF;                                                        │
+│                                                                                │
+│  /* Typography */                                                             │
+│  --font-family: "Inter", "Outfit", sans-serif;                               │
+│  --font-size-display: 32px;                                                  │
+│  --font-size-heading: 24px;                                                  │
+│  --font-weight-bold: 600;                                                    │
+│  --font-weight-display: 700;                                                 │
+│                                                                                │
+│  /* Spacing */                                                                │
+│  --spacing-unit: 8px;                                                        │
+│  --spacing-small: var(--spacing-unit);                                       │
+│  --spacing-md: calc(var(--spacing-unit) * 2);                                │
+│  --spacing-lg: calc(var(--spacing-unit) * 3);                                │
+│                                                                                │
+│  /* Animation */                                                              │
+│  --duration-fast: 100ms;                                                     │
+│  --duration-base: 200ms;                                                     │
+│  --duration-slow: 300ms;                                                     │
+│  --easing-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);                        │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ DESIGN INSPIRATION REFERENCES ───────────────────────────────────────────────┐
+│                                                                                │
+│  PRIMARY:      Flow Free          Clean minimalism + vibrant colors          │
+│  SECONDARY:    Two Dots           Handcrafted polish + artistic richness     │
+│  TERTIARY:     Wordle             Emoji grid share + daily habit loops       │
+│  QUATERNARY:   Woodoku            Daily hero prominence + reward badges      │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                ║
+║  FULL DOCUMENTATION:                                                          ║
+║  • /plans/reports/visual-design-research-report.md (comprehensive)            ║
+║  • /plans/VISUAL_DESIGN_DIRECTION.md (design system reference)                ║
+║                                                                                ║
+║  IMPLEMENTATION READY: All hex codes, sizing, animations, accessibility       ║
+║  STATUS: Complete — Ready for Figma design system & frontend CSS               ║
+║                                                                                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
