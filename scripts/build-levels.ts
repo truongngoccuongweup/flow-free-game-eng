@@ -46,10 +46,13 @@ function main(): void {
   for (const spec of CHAPTERS) {
     const levels = buildChapter(spec);
     writeFileSync(join(OUT_DIR, `chapter-${spec.id}.json`), JSON.stringify(levels));
-    dailyPool.push(...levels.filter((l) => l.difficulty >= 3 && l.difficulty <= 7));
+    dailyPool.push(...levels.filter((l) => l.difficulty >= 2));
   }
-  writeFileSync(join(OUT_DIR, 'daily.json'), JSON.stringify(dailyPool.slice(0, 365)));
-  console.log(`Daily pool: ${Math.min(dailyPool.length, 365)} puzzles`);
+  // Write the full pool — no artificial 365 cap.
+  // The daily calendar repeats every dailyPool.length days; consumers must
+  // index with dailyIndex(date, pool.length) — NOT a hardcoded 365.
+  writeFileSync(join(OUT_DIR, 'daily.json'), JSON.stringify(dailyPool));
+  console.log(`Daily pool: ${dailyPool.length} puzzles`);
 }
 
 main();

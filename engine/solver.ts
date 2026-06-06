@@ -1,4 +1,4 @@
-import { neighbors, type Puzzle, type Solution, type Coord } from './board';
+import { type Puzzle, type Solution, type Coord } from './board';
 
 /**
  * Enumerate full-cover solutions by growing each color's path from its first
@@ -117,7 +117,7 @@ export function solve(puzzle: Puzzle, maxSolutions = 1): Solution[] {
     }
   };
 
-  const openConnected = (gI: number): boolean => {
+  const openConnected = (): boolean => {
     let openCount = 0;
     let seed = -1;
     for (let i = 0; i < total; i++) {
@@ -173,7 +173,7 @@ export function solve(puzzle: Puzzle, maxSolutions = 1): Solution[] {
 
     // 4. Open-cell connectivity: all open cells in one component
     //    (disconnected empty regions can never be filled)
-    if (!openConnected(gI)) return true;
+    if (!openConnected()) return true;
 
     return false;
   };
