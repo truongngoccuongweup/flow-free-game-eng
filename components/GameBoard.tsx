@@ -43,10 +43,11 @@ export function GameBoard({ level, onSolved }: { level: LevelData; onSolved: (st
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex-1 flex items-center justify-center" style={{ touchAction: 'none' }}>
+      <div className="play-area flex-1 flex items-center justify-center" style={{ touchAction: 'none' }}>
         <canvas
           ref={canvasRef} width={px} height={px}
-          style={{ background: 'var(--card)', borderRadius: 18, border: '1px solid var(--border)' }}
+          className="board-surface"
+          style={{ borderRadius: 18, border: '1px solid var(--border)' }}
           onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pt(e); g.onPointerDown(p.x, p.y); }}
           onPointerMove={(e) => { const p = pt(e); g.onPointerMove(p.x, p.y); }}
           onPointerUp={g.onPointerUp}

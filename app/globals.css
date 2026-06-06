@@ -58,3 +58,9 @@ html,body{background:var(--bg);color:var(--text);font-family:var(--font-ui);}
 }
 @keyframes confetti-fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(120px) rotate(220deg);opacity:0}}
 .confetti-piece{position:absolute;width:7px;height:11px;border-radius:2px;top:-8px;animation:confetti-fall 1.6s linear infinite}
+
+/* ---- play screen backdrop & board surface ---- */
+.play-area{background:linear-gradient(165deg,#EEF1FF 0%,#FCEFFF 100%)}
+:root[data-theme="dark"] .play-area{background:radial-gradient(120% 80% at 50% 0%,#1B2042 0%,#0A0C12 70%)}
+.board-surface{background:#FFFFFF;box-shadow:0 12px 34px rgba(90,75,255,.16)}
+:root[data-theme="dark"] .board-surface{background:#0E1117;box-shadow:0 0 44px rgba(80,140,255,.20)}

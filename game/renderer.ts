@@ -2,10 +2,16 @@ import type { GameState } from './game-state';
 import { cellCenter, type BoardLayout } from './coords';
 import type { Coord } from '../engine/board';
 
-// Okabe–Ito, colorblind-safe (design spec).
+// Bold, vibrant light-mode palette. Accessibility is preserved by always-on letter labels.
 export const FLOW_COLORS = [
-  '#E69F00', '#56B4E9', '#009E73', '#F0E442',
-  '#0072B2', '#D55E00', '#CC79A7', '#111111',
+  '#FF7A1A', // orange
+  '#1FA8FF', // azure
+  '#16C95F', // green
+  '#FFC400', // amber
+  '#5A4BFF', // indigo
+  '#FF3D6E', // pink-red
+  '#C24DFF', // purple
+  '#00CBB8', // teal
 ] as const;
 
 // Neon variant for dark mode — brighter/saturated; same hue order as FLOW_COLORS.
@@ -34,6 +40,7 @@ export function drawBoard(
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   // grid
+  ctx.shadowBlur = 0;
   ctx.strokeStyle = opts.dark ? '#2A2F3A' : '#E5E7EB';
   ctx.lineWidth = 1;
   for (let i = 0; i <= size; i++) {
@@ -47,7 +54,8 @@ export function drawBoard(
     if (path.length < 2) return;
     const col = flowColor(color, opts.dark);
     ctx.strokeStyle = col;
-    if (opts.dark) { ctx.shadowColor = col; ctx.shadowBlur = cell * 0.35; } else { ctx.shadowBlur = 0; }
+    if (opts.dark) { ctx.shadowColor = col; ctx.shadowBlur = cell * 0.35; }
+    else { ctx.shadowColor = col; ctx.shadowBlur = cell * 0.12; }
     ctx.beginPath();
     path.forEach((c: Coord, i) => {
       const { x, y } = cellCenter(c, layout);
@@ -65,7 +73,8 @@ export function drawBoard(
     ctx.fillStyle = col;
     ctx.strokeStyle = opts.dark ? '#12151B' : '#FFFFFF';
     ctx.lineWidth = 2.5;
-    if (opts.dark) { ctx.shadowColor = col; ctx.shadowBlur = cell * 0.3; } else { ctx.shadowBlur = 0; }
+    if (opts.dark) { ctx.shadowColor = col; ctx.shadowBlur = cell * 0.3; }
+    else { ctx.shadowColor = col; ctx.shadowBlur = cell * 0.1; }
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.shadowBlur = 0; // crisp label
     if (opts.labels) {

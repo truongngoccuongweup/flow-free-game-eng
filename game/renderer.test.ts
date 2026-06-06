@@ -23,9 +23,9 @@ function stubCtx() {
 }
 
 describe('renderer', () => {
-  it('exposes the 8 colorblind-safe flow colors', () => {
+  it('exposes 8 distinct flow colors', () => {
     expect(FLOW_COLORS).toHaveLength(8);
-    expect(FLOW_COLORS[0]).toBe('#E69F00');
+    expect(new Set(FLOW_COLORS).size).toBe(8);
   });
   it('draws endpoints and grid without throwing', () => {
     const ctx = stubCtx();
