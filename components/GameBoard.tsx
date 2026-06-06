@@ -1,0 +1,47 @@
+'use client';
+import { useEffect, useRef } from 'react';
+import type { LevelData } from '../engine/board';
+import { useGame } from '../game/use-game';
+import { drawBoard } from '../game/renderer';
+import type { BoardLayout } from '../game/coords';
+import { ActionBar } from './ActionBar';
+
+export function GameBoard({ level, onSolved }: { level: LevelData; onSolved: (s: number) => void }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const cell = Math.min(56, Math.floor((Math.min(360, typeof window !== 'undefined' ? window.innerWidth - 32 : 320)) / level.size));
+  const pad = 12;
+  const layout: BoardLayout = { size: level.size, cell, pad };
+  const px = level.size * cell + pad * 2;
+
+  const g = useGame(level, layout);
+
+  useEffect(() => {
+    const ctx = canvasRef.current?.getContext('2d');
+    if (!ctx) return;
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const labels = document.documentElement.dataset.labels !== 'off';
+    drawBoard(ctx, g.state, layout, { labels, dark });
+  }, [g.state, layout]);
+
+  useEffect(() => { if (g.solved) onSolved(g.stars); }, [g.solved, g.stars, onSolved]);
+
+  const pt = (e: React.PointerEvent) => {
+    const rect = canvasRef.current!.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  };
+
+  return (
+    <div className="flex flex-col h-full">
+      <div className="flex-1 flex items-center justify-center" style={{ touchAction: 'none' }}>
+        <canvas
+          ref={canvasRef} width={px} height={px}
+          style={{ background: 'var(--card)', borderRadius: 18, border: '1px solid var(--border)' }}
+          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pt(e); g.onPointerDown(p.x, p.y); }}
+          onPointerMove={(e) => { const p = pt(e); g.onPointerMove(p.x, p.y); }}
+          onPointerUp={g.onPointerUp}
+        />
+      </div>
+      <ActionBar onUndo={g.undo} onRestart={g.restart} onHint={g.hint} />
+    </div>
+  );
+}

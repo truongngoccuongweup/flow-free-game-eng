@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -24,3 +25,13 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+:root{
+  --brand:#6366F1; --brand-press:#4F46E5; --reward:#F59E0B; --success:#22C55E; --danger:#EF4444;
+  --bg:#F7F8FA; --card:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E8ECF2;
+  --font-display:"Outfit",system-ui,sans-serif; --font-ui:"Inter",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0F1115; --card:#181B22; --text:#F1F3F7; --muted:#9AA3B2; --border:#262B36;
+}
+html,body{background:var(--bg);color:var(--text);font-family:var(--font-ui);}
