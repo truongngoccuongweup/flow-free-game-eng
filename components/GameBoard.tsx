@@ -23,7 +23,18 @@ export function GameBoard({ level, onSolved }: { level: LevelData; onSolved: (st
     drawBoard(ctx, g.state, layout, { labels, dark });
   }, [g.state, layout]);
 
-  useEffect(() => { if (g.solved) onSolved(g.stars, g.state.hintUsed); }, [g.solved, g.stars, g.state.hintUsed, onSolved]);
+  // Fire onSolved exactly once per solve. Keep the latest callback in a ref so the
+  // effect does NOT depend on onSolved's identity (an inline prop would otherwise
+  // re-run this effect every render and, since onSolved calls setState, loop forever).
+  const onSolvedRef = useRef(onSolved);
+  onSolvedRef.current = onSolved;
+  const firedRef = useRef(false);
+  useEffect(() => {
+    if (!g.solved) { firedRef.current = false; return; }
+    if (firedRef.current) return;
+    firedRef.current = true;
+    onSolvedRef.current(g.stars, g.state.hintUsed);
+  }, [g.solved, g.stars, g.state.hintUsed]);
 
   const pt = (e: React.PointerEvent) => {
     const rect = canvasRef.current!.getBoundingClientRect();
